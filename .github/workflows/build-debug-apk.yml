@@ -8,6 +8,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Unzip project
+        run: |
+          if [ -f habitflow.zip ]; then unzip -o habitflow.zip; fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -19,7 +22,7 @@ jobs:
         run: |
           FILE=$(find . -name settings.gradle.kts -not -path './.git/*' | head -n 1)
           if [ -z "$FILE" ]; then
-            echo "No settings.gradle.kts found. The app files were not uploaded."
+            echo "No settings.gradle.kts found."
             ls -R
             exit 1
           fi
